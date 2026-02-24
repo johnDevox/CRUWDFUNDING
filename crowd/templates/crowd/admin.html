@@ -1,0 +1,168 @@
+ {% load static %}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>Tableau de Bord Administrateur</h1>
+    </header>
+    <!-- message -->
+    {% if messages %}
+    <div id="message">
+         <ul style="border:1px solide transparent; width: 100%;height: 50px;background-color: rgb(58, 192, 114);color:#fff;position: absolute;
+     display: flex;align-items: center;justify-content: center;font-weight: bold; list-style: none;">
+        {% for message in messages %}
+            <li><strong>{{ message }}</strong></li>
+        {% endfor %}
+         </ul>
+    </div>
+   
+{% endif %}
+    <!-- Main Container -->
+    <main class="admin-container">
+        <!-- Menu de Navigation -->
+        <nav class="admin-menu">
+            <ul>
+                <li><a href="#overview" class="active">Aperçu</a></li>
+                <li><a href="#manage-campaigns">Gérer les Campagnes</a></li>
+                <li><a href="#manage-users">Gérer les Utilisateurs</a></li>
+                <li><a href="#settings">Paramètres</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu Principal -->
+        <section class="admin-content">
+            <!-- Aperçu -->
+            <div id="overview" class="admin-section">
+                <h2>Aperçu Général</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>{{campagne_actif}}</h3>
+                        <p>Campagnes Actives</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>{{total_users}}  </h3>
+                        <p>Utilisateurs Inscrits</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100,000 €</h3>
+                        <p>Montant Collecté</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gérer les Campagnes -->
+            <div id="manage-campaigns" class="admin-section">
+                <h2>Gérer les Campagnes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titre</th>
+                            <th>Créateur</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for campagnes in campagnes %}
+                        <tr>
+                            <td>{{campagnes.id}}</td>
+                            <td>{{campagnes.titre}}</td>
+                            {% for users in users %}
+                                {% if users.id == campagnes.userE_id %}
+                                <td>{{users.username}}</td>
+                                {% endif %}
+                            {% endfor %}
+                            <td>{{campagnes.statut}}</td>
+                            <td>
+                                <a href="{% url 'delete' campagnes.id %}">
+                                    <button class="delete-button">Supprimer</button>  
+                                </a>
+                                
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gérer les Utilisateurs -->
+            <div id="manage-users" class="admin-section">
+                <h2>Gérer les Utilisateurs</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for users in users %}
+                                {% if  users.username == "fotso"  %} 
+                                {% else %}
+                                        <tr>
+                                    <td>{{users.id}}</td>
+                                    <td>{{users.username}}</td>
+                                    <td>{{users.email}}</td>
+                                    <td>{{users.is_Statut}}</td>
+                                    <td>
+                                            {% if users.is_blocked %}
+                                                <a href="{% url 'unblock_user' users.id %}" >
+                                                    <button class="edit-button">debloquer</button>
+                                                </a>
+                                            {% else %}
+                                                <a href="{% url 'block_user' users.id %}">
+                                                    <button class="delete-button">bloquer</button>
+                                                </a>
+                                            {% endif %}
+                                {% endif %}
+                                  
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paramètres -->
+            <div id="settings" class="admin-section">
+                <h2>Paramètres</h2>
+                <a href="{% url 'logout' %}" >
+                    <button type="submit" style="background-color: rgb(242, 109, 109);color: #fff;border: 1px solid #ccc;
+                 height: 45px; border-radius: 10px;">Deconnexion</button><hr>
+                </a>
+                <p>Cette section peut contenir des options pour configurer le site, comme les notifications ou les permissions des utilisateurs.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Plateforme de Crowdfunding. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        setTimeout(function(){
+            Message = document.getElementById('message');
+            Message.style.opacity = '0';
+            Message.style.transition='opacity 1s'
+             setTimeout(function(){
+                Message.style.display = 'none';
+
+             },1000)
+        },3000)
+        
+
+    </script>
+</body>
+</html>

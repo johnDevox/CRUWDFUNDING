@@ -1,0 +1,31 @@
+/* Reset de base */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f5;
+}
+
+/* Style du cadre */
+.elevated-frame {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), /* Ombre principale */
+                0 4px 6px rgba(0, 0, 0, 0.1);  /* Ombre légère supplémentaire */
+    border: 1px solid #ddd; /* Bordure subtile */
+    max-width: 400px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet au survol */
+.elevated-frame:hover {
+    transform: translateY(-5px); /* Déplace légèrement vers le haut */
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3), /* Ombre plus marquée */
+                0 5px 10px rgba(0, 0, 0, 0.2); /* Ombre supplémentaire */
+}

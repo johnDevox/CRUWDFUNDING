@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer une Campagne</title>
+    <link rel="stylesheet" href="{% static 'css/creerCampagne.css' %}">
+</head>
+<body>
+    <header class="header">
+        <h1>Créer une Nouvelle Campagne</h1>
+    </header>
+    <!-- message -->
+    {% if messages %}
+    <div id="message">
+         <ul style="border:1px solide transparent; width: 100%;height: 50px;background-color: rgb(229, 105, 43);color:#fff;position: absolute;
+     display: flex;align-items: center;justify-content: center;font-weight: bold; list-style: none;">
+        {% for message in messages %}
+            <li><strong>{{ message }}</strong></li>
+        {% endfor %}
+         </ul>
+    </div>
+   
+{% endif %}
+    <main class="form-container">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Titre de la campagne -->
+            <label for="title">Titre de la Campagne</label>
+            <input type="text" id="title" name="titre" placeholder="Entrez le titre de votre campagne" required>
+
+            <!-- Description -->
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="6" placeholder="Décrivez votre projet..." required></textarea>
+
+            <!-- Objectif financier -->
+            <label for="goal">Objectif Financier (€)</label>
+            <input type="number" id="goal" name="finance" placeholder="Ex : 5000" min="1" required>
+            
+            <!-- Durée de la campagne -->
+            <label for="duration">Durée de la Campagne (en jours)</label>
+            <input type="number" id="duration" name="date_fin" placeholder="Ex : 30" min="1" max="365" required>
+             <!--type de campagne-->
+             <label for="type_campagne">type de campagne</label>
+             <select id="type_campagne" name="Radio" required>
+                <option value="Technologie">Technologie</option>
+                <option value="Art">Art</option>
+                <option value="Environnement">Environnement</option>
+                <option value="Education">Education</option>
+            </select>
+            <!-- Téléchargement d'image -->
+            <label for="image">Image du Projet</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+
+            <!-- Bouton de soumission -->
+            <button type="submit" class="submit-button">Créer ma Campagne</button>
+        </form>
+    </main>
+</body>
+</html>

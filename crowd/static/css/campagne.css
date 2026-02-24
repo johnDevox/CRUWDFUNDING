@@ -1,0 +1,117 @@
+/* Style général */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.header {
+    background:linear-gradient(45deg, rgb(63, 80, 138),rgb(17, 46, 124));
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* Conteneur principal */
+.campaign-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+/* Image de la campagne */
+.campaign-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+/* Détails de la campagne */
+.campaign-details {
+    flex: 1.5;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.campaign-details h2 {
+    margin-top: 0;
+    color: #007BFF;
+}
+
+.campaign-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.campaign-details ul li {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+/* Barre de progression */
+.progress-bar-container {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 20px;
+    width: 100%;
+}
+
+.progress {
+    background: linear-gradient(45deg,rgb(240, 191, 28),rgb(140, 85, 4));
+    height: 100%;
+    transition: width 0.4s ease-in-out;
+}
+
+.progress-bar-container p {
+    margin-top: 5px;
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Bouton pour contribuer */
+.donate-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2383d7;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.donate-button:hover {
+    background-color: #034676;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background:linear-gradient(45deg, rgb(47, 58, 94),rgb(17, 46, 124));
+    color: #fff;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 0;
+}

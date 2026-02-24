@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadre en Avant-Plan</title>
+    <link rel="stylesheet" href="{% static 'css/info.css' %}">
+    <style>
+
+        input[type="submit"]{
+            height: 30px;
+            background-color: rgb(26, 135, 236);
+            color: #fff;
+            border: 1px solid transparent;
+            border-radius: 20cqmax;
+            cursor: pointer;
+        }
+        .frame{
+            position: absolute;
+            top: 70%;
+            left: 36%;
+            
+        }
+        .elevated{
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: column ;
+            width: 400px;
+            height: 100px;
+            border: 1px solid transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="elevated-frame">
+        <h2>Oups ❌...!</h2>
+        <p>Vous avez ete bloquer par l'administrateur pour non respect des regles ‼️</p>
+
+    <input type="submit" value="effectuer une requete" id="requet">
+    </div>
+    <script>
+        const Requet = document.getElementById('requet');
+        Requet.addEventListener('click', function (){
+             let form = document.createElement('form');
+             form.className ='elevated-frame frame';
+             document.body.appendChild(form);
+
+
+            let nameinput = document.createElement('textarea');
+            nameinput.type = 'text';
+            nameinput.placeholder = 'entrer votre nom';
+            nameinput.name = 'name';
+            nameinput.id = 'name';
+            nameinput.className = 'elevated';
+            form.appendChild(nameinput);
+
+             let button = document.createElement('button');
+             button.textContent = 'envoyer';
+             form.appendChild(button);
+        });
+    </script>
+</body>
+</html>

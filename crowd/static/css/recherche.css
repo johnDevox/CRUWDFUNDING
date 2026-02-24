@@ -1,0 +1,134 @@
+/* Style Général */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background-color: #007BFF;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+/* Conteneur Principal */
+.search-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Barre de Recherche */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#search-button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#search-button:hover {
+    background-color: #218838;
+}
+
+/* Filtres */
+.filters {
+    margin-bottom: 20px;
+}
+
+.filters h2 {
+    margin: 0 0 10px;
+    color: #007BFF;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#apply-filters {
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#apply-filters:hover {
+    background-color: #0056b3;
+}
+
+/* Résultats */
+.results {
+    margin-top: 20px;
+}
+
+.results h2 {
+    margin: 0 0 10px;
+    color: #007BFF;
+}
+
+.results-list {
+    display: grid;
+    gap: 20px;
+}
+
+.result-item {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.result-item h3 {
+    margin: 0 0 5px;
+}
+
+.result-item p {
+    margin: 0;
+}
+footer {
+    text-align: center;
+    background:linear-gradient(45deg, rgb(47, 58, 94),rgb(17, 46, 124));
+    color: #fff;
+    padding: 20px;
+    margin-top: 20px;
+}

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Campagne</title>
+    <link rel="stylesheet" href="{% static 'css/campagne.css' %}">
+</head>
+<body>
+          <!-- Affichage des messages -->
+  
+    {% for description in description %} 
+        <!-- Header -->
+    <header class="header">
+        <h1>{{description.titre}}</h1>
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="campaign-container">
+        <!-- Image de la campagne -->
+        <div class="campaign-image">
+            <img src="{{description.image.url}}" alt="Image de la campagne">
+        </div>
+
+        <!-- Détails de la campagne -->
+        <div class="campaign-details">
+            <h2>Description</h2>
+            <p>
+               {{description.description}}
+            </p>
+
+            <h2>Informations sur la Campagne</h2>
+            <ul>
+                <li><strong>Objectif Financier :</strong>{{description.finance}}fcfa</li>
+                <li><strong>Montant Collecté :</strong> 2500fcfa</li>
+                <li><strong>Durée Restante :</strong> 15 jours</li>
+            </ul>
+
+            <!-- Barre de progression -->
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress" style="width: 50%;"></div>
+                </div>
+                <p>50% atteint</p>
+            </div>
+
+            <!-- Bouton pour contribuer -->
+            <a href="{% url 'payement' %}">
+                <button class="donate-button">Contribuer Maintenant</button>
+            </a>
+        </div>
+    </main>
+    {% endfor %}
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Plateforme de Crowdfunding. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
